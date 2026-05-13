@@ -1,0 +1,15 @@
+SET @cat = (SELECT id FROM categories WHERE slug='hardware' LIMIT 1);
+INSERT INTO items (category_id, item_type, serial_number, description) VALUES (@cat, 'SMOKE_TEST_ITEM', 'SMOKE_SN_12345', 'smoke test');
+SET @item = LAST_INSERT_ID();
+INSERT INTO issued_records (item_id, status, assignee_name, group_name, date_issued, file_path) VALUES (@item, 'RETURNED', 'SMOKE_ASSIGNEE', 'SMOKE_GROUP', CURDATE(), 'smokefile.txt');
+SET @issued = LAST_INSERT_ID();
+INSERT INTO hardware_returned (`status`, `item`, `serial_number`, `assignee`, `group`, `date_returned`, `date_borrowed`, `employee_id`, `branch`, `condition`, `file`, `created_at`, `issued_record_id`, `date_issued`) VALUES ('RETURNED', 'SMOKE_TEST_ITEM', 'SMOKE_SN_12345', 'SMOKE_ASSIGNEE', 'SMOKE_GROUP', CURDATE(), NULL, 'EID123', 'SMOKE_BRANCH', 'OK', 'smokefile.txt', NOW(), @issued, CURDATE());
+SELECT 'BEFORE_DELETE' AS note;
+SELECT 'hardware_returned' AS tbl, COUNT(*) FROM hardware_returned;
+SELECT 'issued_records (RETURNED)' AS tbl, COUNT(*) FROM issued_records WHERE status='RETURNED';
+DELETE FROM hardware_returned WHERE issued_record_id = @issued;
+DELETE FROM issued_records WHERE id = @issued;
+DELETE FROM items WHERE id = @item;
+SELECT 'AFTER_DELETE' AS note;
+SELECT 'hardware_returned' AS tbl, COUNT(*) FROM hardware_returned;
+SELECT 'issued_records (RETURNED)' AS tbl, COUNT(*) FROM issued_records WHERE status='RETURNED';

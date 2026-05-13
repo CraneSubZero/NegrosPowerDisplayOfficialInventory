@@ -1,0 +1,123 @@
+NEGROS POWER CORPORATION
+Inventory Management — Official Project Document
+-------------------------------------------------
+Negros Power Corporation
+Head Office: [Insert address here]
+Telephone: [Insert phone] · Email: it-support@negrospower.local
+Document Classification: Internal — Controlled
+Version: 1.0
+Date: 2026-03-10
+Prepared by: William Miguel Berbenzana, IT Intern
+Approved by: [Name, Title]
+
+Purpose
+- Provide a single-source, auditable inventory management system for Negros Power Corporation.
+- Track electrical equipment, tools, spares, software licenses, and consumables across storage, field, and working locations.
+- Support issuing, returning, maintenance history, and reporting to improve asset control, safety, and regulatory compliance.
+
+Scope
+- Includes item master data, categories, issuance/return records, admin controls, user roles, file attachments, and logs.
+- Integrates with a MySQL database and runs on the provided PHP web application stack (XAMPP environment recommended).
+- Intended for operational inventory control and audit support; not a replacement for formal financial fixed-asset accounting.
+
+Controls and Roles
+- Administrator: Full access to configuration, user management, item master, and audit logs.
+- Issuer (Operations): Create and modify issuance records, perform returns, and attach supporting documents.
+- Viewer / Auditor: Read-only access for inventory queries and report generation.
+- System: Automated logs and background checks for duplicates, uploads, and scheduled maintenance tasks.
+
+Typical UI Controls
+- Login / Logout: Secure authentication required for all operations.
+- Add / Edit Item: Create or update item master records with serial numbers, category, location and status.
+- Issue / Return: Record movement of items with date, responsible person, condition, and attachments.
+- Search / Filter: Find items by tag, serial, category, current holder or status.
+- Reports / Export: Generate CSV/PDF reports of inventory, issued items, and history.
+- Uploads: Attach evidence files to records; uploads stored in the `uploads/` directory with metadata in the DB.
+
+How the System Works (Overview)
+- The PHP web front-end communicates with a MySQL database to store items, users, and transaction records.
+- Session handling and access control are implemented via server-side session management.
+- File attachments are saved to `uploads/`; their metadata and linkage to records are stored in the database.
+- Logs are written to `logs/` for debugging, success tracking, and audit trails.
+- The `tools/` directory contains maintenance scripts for imports, deduplication, and other utilities.
+
+Installation & Setup (Quick)
+Prerequisites
+- Windows server or workstation with XAMPP (Apache, PHP, MySQL) or an equivalent LAMP stack.
+- PHP 7.4+ recommended; enable `mysqli` and file upload extensions.
+- MySQL/MariaDB instance; create database using provided SQL scripts in `sql/`.
+
+Basic Steps
+1. Place application files in the web root (for XAMPP: `c:\xampp\htdocs\NegrosPower`).
+2. Create a MySQL database and run `sql/001_create_tables.sql` and subsequent seed scripts as required.
+3. Update database credentials and settings in `config.php` with secure values.
+4. Ensure `uploads/` and `logs/` directories are writable by the web server user.
+5. Create an admin user (via installer or `tools/insert_admin.php`) and test login and basic flows.
+
+Daily Operations — User Instructions
+- Login using your assigned credentials; do not share accounts.
+- Add Item: Enter item details (description, serial number, category, location, owner, status).
+- Issue Item: Assign item(s) to a staff member, record date/time, expected return, and attach any signed forms.
+- Return Item: Record condition on return; flag items for repair or disposal when required.
+- Search & Audit: Use filters to prepare physical count sheets and reconcile stock.
+- Reports: Export inventory, issued items, and history for management or audit review.
+
+Data Management & Backups
+- Backup the database daily and retain copies offsite or on a secure network share.
+- Rotate and archive logs periodically to conserve disk space.
+- Include `uploads/` in backups where attachments are required for audits; sanitize PII when not needed.
+
+Security and Access
+- Enforce strong, unique passwords and periodic rotation.
+- Limit admin privileges to essential personnel (principle of least privilege).
+- Deploy over HTTPS in production; restrict access to the management interface by network rules where possible.
+- Validate and sanitize all uploads; enforce allowed file types and maximum file sizes.
+- Monitor `logs/` for suspicious behavior and failed logins; investigate anomalies promptly.
+
+Safety Precautions (Electrical & Physical Asset Handling)
+- Only qualified personnel should handle energized or potentially energized equipment.
+- Follow lockout-tagout (LOTO) procedures before maintenance on live systems.
+- Use appropriate PPE (insulated gloves, eye protection, insulated tools) for electrical work.
+- Store batteries, capacitors, and hazardous materials per manufacturer instructions and legal requirements.
+- Physically tag and isolate damaged or defective equipment and record status in the system.
+- Maintain calibration and test records for safety-critical instruments.
+
+Operational Notices & Best Practices
+- Verify serial numbers and physical condition at issuance and return; document discrepancies with photos.
+- Prefer attachments (photos, signed forms) for high-value or safety-critical transfers.
+- Avoid storing unnecessary PII in attachments; redact when possible.
+- Keep server and application dependencies patched and up to date.
+- Schedule periodic reconciliation between physical stock and system records.
+
+Compliance, Audit, and Retention
+- Retain transaction records and attachments according to company retention policy and regulatory requirements.
+- Provide auditors read-only access and produce export reports as requested for audit trails.
+
+Support & Contacts
+- Inventory System Owner: Negros Power IT Department — it-support@negrospower.local
+- Emergency Equipment Safety Contact: Facilities & Maintenance (see internal directory)
+- For backup/restoration or suspected data loss, escalate immediately to IT and notify management.
+
+PDF Export & Printing Guidance
+- Quick (Windows): Open this text file in Microsoft Word or WordPad and choose `File → Print → Microsoft Print to PDF` or `Save As → PDF`.
+- LibreOffice (recommended for plain-text to PDF):
+	- GUI: Open in LibreOffice Writer and `File → Export As → Export as PDF`.
+	- CLI: `soffice --headless --convert-to pdf "Negros Power Corporation Inventory.txt"`
+- Pandoc (for more control):
+	- Install `pandoc`, then run:
+		pandoc "Negros Power Corporation Inventory.txt" -o "Negros Power Corporation Inventory.pdf" --pdf-engine=xelatex
+	- Use `-V geometry:margin=1in` to adjust margins.
+- HTML route: If you prefer styled output, convert to HTML and use a browser or `wkhtmltopdf` for consistent layout.
+- Formatting notes for PDF:
+	- Add company logo in the header when converting for official distribution.
+	- Include page numbers and a classification footer (e.g., "Internal — Controlled").
+
+Change Log & Versioning
+- Version 1.0 — 2026-03-10: Initial formalized document (converted and expanded with letterhead and export guidance).
+
+Final Notices
+- This application is for operational inventory management and audit support; it does not replace the company's formal accounting for fixed assets.
+- The system documents actions and records, but safe electrical practices and qualified personnel remain mandatory.
+
+---
+End of Document

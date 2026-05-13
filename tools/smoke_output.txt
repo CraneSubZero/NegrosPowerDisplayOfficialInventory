@@ -1,0 +1,57 @@
+=== DASHBOARD OUTPUT ===
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Negros Power</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Sidebar submenu for Categories */
+    .side-nav .has-sub{display:flex;flex-direction:column}
+    .side-nav .has-sub > a.submenu-toggle{cursor:pointer}
+    .side-nav .has-sub .submenu{display:none;flex-direction:column;margin-left:10px}
+    .side-nav .has-sub:hover .submenu{display:flex}
+    .side-nav .has-sub.open .submenu{display:flex}
+    .side-nav .has-sub .submenu a{padding:8px 12px;color:#fff;opacity:0.95;font-size:14px;text-decoration:none}
+    .side-nav .has-sub .submenu a:hover{background:rgba(255,255,255,0.03)}
+    /* nested submenu specifics */
+    .side-nav .has-sub .submenu .has-sub{margin-left:6px}
+    .side-nav .has-sub .submenu .submenu{margin-left:12px;font-size:13px}
+    .side-nav .has-sub .submenu .submenu a{padding:6px 12px;color:#eee}
+    .side-nav .has-sub .submenu a.active{background:rgba(255,255,255,0.06);font-weight:700;border-radius:4px}
+    /* brand logo sizing */
+    .brand-center img.brand-logo{max-width:360px;height:auto;display:block;margin:0 auto}
+    /* make cards clearly clickable */
+    .card{cursor:pointer}
+    
+
+
+    
+    
+    
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+=== ADMIN LOGS OUTPUT ===
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Error Log</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>pre{white-space:pre-wrap;word-break:break-word}</style>
+</head>
+<body>
+  <main style="max-width:1100px;margin:24px auto;padding:20px">
+    <h2>Error Log (last 0)</h2>
+          <div>No entries</div>
+      </main>
+</body>
+</html>

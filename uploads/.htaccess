@@ -1,0 +1,8 @@
+Options -Indexes
+<FilesMatch "\.(php|phtml|php3|pl|py|jsp|asp|aspx)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+AddType application/octet-stream .php .phtml .php3
+# prevent content sniffing
+Header set X-Content-Type-Options nosniff

@@ -1,0 +1,921 @@
+/* Futuristic green theme overrides for dashboard overview */
+:root{
+  --fg:#e6fff0;
+  --bg-dark:#02120b;
+  --glass: rgba(8,20,12,0.45);
+  --green-1:#00e676;
+  --green-2:#00a152;
+  --accent:#9affc9;
+  --panel-border: rgba(160,255,180,0.06);
+}
+
+body.futuristic{background: linear-gradient(180deg,#04120a 0%, #01220f 60%); color:var(--fg)}
+
+/* Light-mode overall background: make page gutters white (so admin pages' margins are white) */
+body.futuristic:not(.dark-mode){ background: #ffffff !important; color: #062814 !important; }
+
+/* Topbar */
+.dash-topbar{background: linear-gradient(90deg,var(--green-1),var(--green-2)); color: rgba(2,20,10,0.95); box-shadow:0 8px 40px rgba(0,30,10,0.6);}
+.dash-topbar .brand-center img.brand-logo{filter:brightness(0.98) saturate(1.1)}
+
+.sidebar{background: linear-gradient(180deg,#052416,#073a24); border-right:1px solid rgba(255,255,255,0.02); position:fixed; top:0; left:0; bottom:0; height:100vh; overflow-y:auto; -webkit-overflow-scrolling:touch; width:72px; z-index:10010}
+.sidebar .brand-icon{
+  /* keep the green glass gradient but also show the original white grid SVG on top */
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='8' height='8' fill='%23ffffff' rx='1'/><rect x='13' y='3' width='8' height='8' fill='%23ffffff' rx='1'/><rect x='3' y='13' width='8' height='8' fill='%23ffffff' rx='1'/><rect x='13' y='13' width='8' height='8' fill='%23ffffff' rx='1'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 56% 56%;
+  box-shadow:0 6px 18px rgba(12,80,40,0.12);
+}
+.side-nav a{color:rgba(230,255,240,0.95)}
+.side-nav a:hover{background:rgba(255,255,255,0.03); transform:translateX(4px)}
+.side-nav a.active{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02)); box-shadow:inset 0 0 0 1px rgba(0,0,0,0.04)}
+
+/* Cards and panels */
+.card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid var(--panel-border); color:var(--fg); backdrop-filter: blur(6px);}
+.card:hover{transform:translateY(-6px); box-shadow:0 18px 50px rgba(0,20,10,0.6)}
+.card-icon{background:linear-gradient(135deg,var(--accent),var(--green-1)); color:#03200a; box-shadow:0 8px 24px rgba(15,120,60,0.12)}
+.card-num{color:var(--accent)}
+.card-sub{color:rgba(230,255,240,0.8)}
+
+/* Buttons */
+.dash-main .btn{background:linear-gradient(90deg,var(--green-1),var(--green-2)); color:#02220b; border:none; box-shadow:0 8px 20px rgba(0,120,60,0.12)}
+.dash-main .btn.light{background:linear-gradient(90deg,#bdf8c9,#70e08a); color:#05210a}
+.dash-main .btn[disabled]{opacity:0.45}
+
+/* Table rows and defects */
+.detail-table tbody tr.defective{background:linear-gradient(90deg,#7a0a0a,#b02a2a); color:#fff}
+.detail-table tbody td{color:rgba(230,255,240,0.95)}
+.detail-table thead th{color:rgba(200,255,220,0.9)}
+.detail-table td.view-cell{color:var(--accent); font-weight:700}
+/* expired (orange) rows */
+.detail-table tbody tr.expired{background:linear-gradient(90deg,#ff8a00,#ffb74d); color:#1b1200}
+
+/* Modal */
+.detail-modal{background:linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,10,5,0.7));}
+.detail-modal-inner{background: linear-gradient(180deg, rgba(2,8,6,0.7), rgba(0,0,0,0.4)); border:1px solid rgba(160,255,180,0.06); color:var(--fg); box-shadow:0 18px 60px rgba(0,20,10,0.7)}
+.detail-modal .detail-close{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,0.03);}
+
+/* Light-mode: make modal close button green for better contrast */
+body.futuristic:not(.dark-mode) .detail-modal .detail-close,
+body.futuristic:not(.dark-mode) .detail-close {
+  background: linear-gradient(90deg,#bfffd6,#70e08a) !important;
+  color: #032814 !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 6px 18px rgba(0,40,20,0.12) !important;
+}
+.detail-modal .detail-body div{border-bottom:1px solid rgba(255,255,255,0.02); padding:8px 0}
+
+/* Light-mode modal and overlay tweaks: reduce heavy dark overlay and use soft, readable panels */
+body.futuristic:not(.dark-mode) .detail-modal {
+  background: transparent !important; /* show the white page background behind the modal */
+}
+
+body.futuristic:not(.dark-mode) .detail-modal-inner {
+  background: #ffffff !important; /* solid white to match page background */
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  color: #062814 !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.08) !important;
+}
+
+/* Force cards/panels to use white background in light mode so containers sync with page */
+body.futuristic:not(.dark-mode) .card,
+body.futuristic:not(.dark-mode) .content-wrap,
+body.futuristic:not(.dark-mode) .section,
+body.futuristic:not(.dark-mode) .detail-wrap,
+body.futuristic:not(.dark-mode) .inline-stat,
+body.futuristic:not(.dark-mode) .detail-modal-inner .card,
+body.futuristic:not(.dark-mode) .detail-modal-inner.card,
+body.futuristic:not(.dark-mode) .locks-card {
+  background: #ffffff !important;
+  color: #062814 !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.06) !important;
+  backdrop-filter: none !important;
+}
+
+/* Make the selected summary card (top category) clearly visible in light mode */
+body.futuristic:not(.dark-mode) .cards .card.highlight {
+  background: linear-gradient(180deg, rgba(235,255,242,0.98), rgba(220,255,230,0.96)) !important;
+  border: 1px solid rgba(68,194,111,0.30) !important;
+  box-shadow: 0 10px 30px rgba(68,194,111,0.08) !important;
+  transform: translateY(-4px) !important;
+  position: relative !important;
+  z-index: 8 !important;
+}
+body.futuristic:not(.dark-mode) .cards .card.highlight .card-icon {
+  box-shadow: 0 8px 28px rgba(68,194,111,0.10) !important;
+}
+
+/* Ensure tables inside locks (and other panels) use light backgrounds and dark text */
+body.futuristic:not(.dark-mode) .locks-card .detail-table thead th {
+  color: #0a2e1a !important;
+  background: transparent !important;
+}
+body.futuristic:not(.dark-mode) .locks-card .detail-table tbody td,
+body.futuristic:not(.dark-mode) .detail-table tbody td {
+  color: #062814 !important;
+  background: transparent !important;
+}
+body.futuristic:not(.dark-mode) .detail-table tbody tr {
+  background: transparent !important;
+}
+
+/* Ensure defective rows remain clearly red in light mode (override general transparent rule) */
+body.futuristic:not(.dark-mode) .detail-table tbody tr.defective {
+  background: linear-gradient(90deg,#b02a2a,#c62828) !important;
+  color: #ffffff !important;
+}
+
+/* Ensure legend swatch for defective state is visible in light mode */
+body.futuristic:not(.dark-mode) .legend .swatch.def {
+  background: #c62828 !important;
+  border-color: rgba(0,0,0,0.06) !important;
+}
+
+/* Ensure expired rows are visible in light mode (override other theme rules) */
+body.futuristic:not(.dark-mode) .detail-table tbody tr.expired {
+  background: linear-gradient(90deg,#ff9800,#ffb74d) !important;
+  color: #1b1200 !important;
+}
+
+/* Ensure legend swatch for expired state is visible in light mode */
+body.futuristic:not(.dark-mode) .legend .swatch.exp {
+  background: #ff9800 !important;
+  border-color: rgba(0,0,0,0.06) !important;
+}
+
+/* Ensure legend swatch for expired state is visible in light mode */
+body.futuristic:not(.dark-mode) .legend .swatch.exp {
+  background: #ff9800 !important;
+  border-color: rgba(0,0,0,0.06) !important;
+}
+
+/* Ensure modal close button and content remain high contrast in light mode */
+body.futuristic:not(.dark-mode) .detail-modal .detail-close,
+body.futuristic:not(.dark-mode) .detail-modal .detail-close * {
+  color: #032814 !important;
+}
+
+/* Reduce intensity for any large vignette/overlay that may be applied elsewhere in the theme */
+body.futuristic:not(.dark-mode)::after {
+  display: none !important;
+}
+
+/* Pagination */
+.pager-button.pager-prev{background:linear-gradient(180deg,#dfffe8,#b6ffcf); color:#013214}
+.pager-button.pager-next{background:linear-gradient(180deg,#1bff7a,#06b34a); color:#01230a}
+.pager-button.disabled{opacity:0.5}
+
+/* Focus and accessibility */
+a:focus, button:focus, input:focus{outline:2px solid rgba(60,200,100,0.6); outline-offset:2px}
+
+/* small responsive tweaks to keep consistency */
+@media (max-width:520px){
+  .dash-topbar{padding:10px 14px}
+  .section-title{font-size:22px}
+}
+
+/* Contrast fixes: ensure readable text on light panels and white cards (only in light mode) */
+body.futuristic:not(.dark-mode) .content-wrap,
+body.futuristic:not(.dark-mode) .card,
+body.futuristic:not(.dark-mode) .inline-stat,
+body.futuristic:not(.dark-mode) .detail-modal-inner,
+body.futuristic:not(.dark-mode) .detail-body,
+body.futuristic:not(.dark-mode) .table-footer,
+body.futuristic:not(.dark-mode) .flash,
+body.futuristic:not(.dark-mode) .search-form,
+body.futuristic:not(.dark-mode) .detail-wrap { color: #062814 !important; }
+
+/* Make the view icon (eye) clearly visible in light mode inside tables */
+body.futuristic:not(.dark-mode) .detail-table td.view-cell{ text-align:center; }
+/* Enhance the view/eye icon in light mode: larger green circular badge for contrast */
+body.futuristic:not(.dark-mode) .detail-table td.view-cell .svg-icon,
+body.futuristic:not(.dark-mode) .detail-table td.view-cell img.svg-icon{
+  width:34px!important; height:34px!important; display:inline-flex; align-items:center; justify-content:center;
+  padding:0 !important; border-radius:50% !important;
+  /* translucent gradient so the defective row color can subtly show through */
+  background: linear-gradient(180deg, rgba(143,238,193,0.62), rgba(47,184,106,0.62)) !important;
+  border: 2px solid rgba(6,90,40,0.12) !important;
+  box-shadow: 0 6px 14px rgba(15,90,50,0.05) !important;
+  opacity: 1 !important; filter: none !important;
+}
+/* Make the inner SVG/icon slightly smaller so it sits inside the new badge */
+body.futuristic:not(.dark-mode) .detail-table td.view-cell img.svg-icon{ width:18px!important; height:18px!important; }
+body.futuristic:not(.dark-mode) .detail-table td.view-cell .svg-icon { margin: 0 auto; }
+body.futuristic:not(.dark-mode) .detail-table td.view-cell .svg-icon { margin:0 auto; }
+
+/* Section headings: use dark text for visibility on light panels */
+.futuristic .section-title { color: #000000 !important; text-shadow:none !important; }
+
+/* Light-mode: headings in futuristic theme should be dark on light backgrounds */
+body.futuristic:not(.dark-mode) .section-title,
+body.futuristic:not(.dark-mode) h2 {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+/* Card text */
+.futuristic .card-sub { color: rgba(2,22,12,0.72) !important; }
+.futuristic .card-num { color: #003b1f !important; }
+
+/* Table readability */
+.futuristic .detail-table thead th { color: #0a2e1a !important; background: rgba(255,255,255,0.02) !important; }
+.futuristic .detail-table tbody td { color: #052b19 !important; background: transparent !important; }
+.futuristic .detail-table tbody tr.defective { color:#fff !important; }
+
+/* Legend and small labels */
+.futuristic .legend .legend-label, .futuristic .legend .item { color:#052b19 !important; }
+
+/* Inputs and buttons inside content panels: darker text on light backgrounds */
+.futuristic .search-input, .futuristic .search-btn { color:#072914 !important; background:#f6fff7 !important; border:1px solid rgba(0,0,0,0.06) !important; }
+.futuristic .btn { color:#02220b !important; }
+
+/* Modal close button contrast */
+.futuristic .detail-close { color: #e9fff0 !important; background: rgba(0,0,0,0.15) !important; border: 1px solid rgba(255,255,255,0.04) !important; }
+
+/* Flash messages: darker text on pale backgrounds */
+.futuristic .flash-success, .futuristic .flash-error { color:#042511 !important; }
+
+/* Make sure SVG/icon backgrounds remain visible */
+.futuristic .card-icon { box-shadow:0 8px 24px rgba(0,80,40,0.14) !important; }
+
+/* Improve contrast for small table labels (employee, branch, condition) */
+.futuristic .detail-table td.col-branch, .futuristic .detail-table td.col-condition { color: #073219 !important; }
+
+/* Dark mode overrides: toggled via body.dark-mode */
+
+body.dark-mode.futuristic{ background: linear-gradient(180deg,#02130b 0%, #062617 60%); color: #dfffe8; }
+
+/* topbar/sidebar: darker green bands with soft glow */
+body.dark-mode.futuristic .dash-topbar{ background: linear-gradient(90deg,#004827,#00763f); color: #eafdf0 }
+body.dark-mode.futuristic .sidebar{ background: linear-gradient(180deg,#022014,#043425); color: #eafdf0 }
+
+/* Sidebar scrollbars (subtle) */
+.sidebar::-webkit-scrollbar{ width:10px }
+.sidebar::-webkit-scrollbar-track{ background: transparent }
+.sidebar::-webkit-scrollbar-thumb{ background: rgba(0,0,0,0.15); border-radius:8px }
+.sidebar{ scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.15) transparent }
+
+/* Slightly reduce sidebar font sizes and icon dimensions for a more compact look */
+.sidebar{ font-size:14px !important; }
+.sidebar .brand-text{ font-size:15px !important; }
+.side-nav a{ font-size:14px !important; padding:12px 10px !important; display:flex; align-items:center; gap:12px }
+.side-nav a span{ font-size:14px !important; line-height:1 }
+.side-nav .nav-icon img.svg-icon, .side-nav .nav-icon{ width:26px; height:26px; }
+
+@media (max-width:900px){
+  .sidebar{ font-size:13px !important; }
+  .side-nav a{ padding:10px 8px !important; }
+  .side-nav .nav-icon img.svg-icon, .side-nav .nav-icon{ width:24px; height:24px; }
+}
+
+/* panels: subtle glass with green tint so cards blend into background */
+body.dark-mode.futuristic .card,
+body.dark-mode.futuristic .content-wrap,
+body.dark-mode.futuristic .inline-stat,
+body.dark-mode.futuristic .detail-modal-inner { background: linear-gradient(180deg, rgba(10,72,48,0.28), rgba(8,54,36,0.22)); border:1px solid rgba(64,200,120,0.10); color: #e6fff0 }
+body.dark-mode.futuristic .card{ box-shadow: 0 12px 34px rgba(0,40,20,0.48); }
+
+/* Slightly stronger, lighter background for small cards and inline-stat to improve visibility */
+body.dark-mode.futuristic .card.small,
+body.dark-mode.futuristic .cards .card{ background: linear-gradient(180deg, rgba(12,86,60,0.30), rgba(10,60,42,0.22)); border:1px solid rgba(80,220,140,0.10); }
+body.dark-mode.futuristic .inline-stat .icon-wrap{ background: linear-gradient(180deg,#e8fff0,#bfffd6); box-shadow:0 6px 18px rgba(0,40,20,0.18) }
+body.dark-mode.futuristic .card-sub { color: rgba(200,255,220,0.75) !important }
+body.dark-mode.futuristic .card-num { color: #bfffd6 !important }
+
+/* Highlighted summary cards (top stats) in dark mode: make them glow and pulse */
+body.dark-mode.futuristic .cards .card.highlight {
+  background: linear-gradient(180deg, rgba(140,255,200,0.20), rgba(56,180,110,0.22)) !important;
+  border: 1px solid rgba(140,255,200,0.40) !important;
+  /* Very strong static glow plus additional pulsing highlight */
+  box-shadow: 0 30px 90px rgba(6,50,30,0.72), 0 0 360px 120px rgba(80,255,170,0.48) !important;
+  position: relative !important;
+  z-index: 12 !important;
+  transform: translateY(-3px) !important;
+  animation: futuristic-pulse-glow 0.9s ease-in-out 1 !important;
+}
+body.dark-mode.futuristic .cards .card.highlight .card-icon { box-shadow: 0 10px 36px rgba(0,80,40,0.54), 0 0 120px 40px rgba(80,255,170,0.36) !important; position:relative; z-index:13 }
+
+/* Add a large blurred halo behind the highlighted card so it truly 'shines' */
+body.dark-mode.futuristic .cards .card.highlight::before{
+  content: "";
+  position: absolute;
+  left: -40px; right: -40px; top: -28px; bottom: -28px;
+  background: rgba(80,255,170,0.14);
+  filter: blur(48px);
+  mix-blend-mode: screen;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 18px;
+}
+body.dark-mode.futuristic .cards .card.highlight .card-body{ position: relative; z-index: 14 }
+
+/* Ensure anchors wrapping cards don't clip glows */
+.card-link { overflow: visible !important; }
+
+/* table: slightly transparent rows with subtle separators */
+body.dark-mode.futuristic .detail-table thead th { color: #c8ffe0 !important; background: rgba(5,20,14,0.18) !important; border-bottom:1px solid rgba(0,80,40,0.08) }
+body.dark-mode.futuristic .detail-table tbody td { color: #d8ffea !important; background: rgba(0,0,0,0.0) }
+body.dark-mode.futuristic .detail-table tbody tr:nth-child(odd){ background: rgba(255,255,255,0.01) }
+body.dark-mode.futuristic .detail-table tbody tr:nth-child(even){ background: rgba(0,0,0,0.02) }
+
+/* highlight/defective rows: maintain readable contrast */
+body.dark-mode.futuristic .detail-table tbody tr.defective { background: linear-gradient(90deg,#4a0b0b,#7a1b1b); color:#fff }
+/* expired (orange) variant for dark mode */
+body.dark-mode.futuristic .detail-table tbody tr.expired { background: linear-gradient(90deg,#7a4200,#b35e00); color:#fff }
+
+/* buttons: green glass look */
+body.dark-mode.futuristic .btn { background: linear-gradient(90deg,#06b36b,#0fa465); color:#042414; box-shadow:0 8px 30px rgba(2,90,40,0.18) }
+body.dark-mode.futuristic .btn.light { background: linear-gradient(90deg,#5bd99a,#37b36b); color:#042414 }
+
+/* modal */
+body.dark-mode.futuristic .detail-modal-inner { background: linear-gradient(180deg, rgba(2,10,8,0.9), rgba(0,0,0,0.6)); border:1px solid rgba(30,120,70,0.08) }
+
+/* dark toggle visual state */
+#dark-toggle img.svg-icon { filter: none }
+body.dark-mode #dark-toggle img.svg-icon{ filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)) }
+
+/* Make the main page background (the large white area) darker in dark mode */
+body.dark-mode.futuristic .dash-main{
+  background: linear-gradient(180deg, rgba(4,30,20,0.28), rgba(4,36,24,0.32));
+  color: #e6fff0;
+}
+
+/* Reduce contrast of the bright page base and give a soft vignette */
+body.dark-mode.futuristic::after{
+  content: '';
+  position: fixed;
+  left: 0; right: 0; top: 72px; bottom: 0; /* leave topbar intact */
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,40,20,0.06), rgba(0,0,0,0.06));
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+/* ensure content sits above vignette and respects padding */
+body.dark-mode.futuristic .dash-main, body.dark-mode.futuristic .dash-main > * { position: relative; z-index: 2 }
+
+/* Section panels: slightly darker background behind titles */
+body.dark-mode.futuristic .section{ background: transparent }
+body.dark-mode.futuristic .section .section-title{ color: rgba(180,255,200,0.92); text-shadow: 0 2px 18px rgba(0,40,20,0.18) }
+
+/* make empty page areas less bright */
+body.dark-mode.futuristic .content-wrap{ background: linear-gradient(180deg, rgba(6,28,18,0.22), rgba(4,20,12,0.14)); }
+
+/* Improved contrast fixes for dark mode text */
+body.dark-mode.futuristic {
+  --dark-text: #dfffe8;
+  --muted-text: rgba(210,255,220,0.72);
+  --panel-accent: rgba(120,240,170,0.06);
+}
+
+/* Legend and small labels */
+body.dark-mode.futuristic .legend .legend-label,
+body.dark-mode.futuristic .legend .item,
+body.dark-mode.futuristic .legend { color: var(--muted-text) !important; }
+
+/* Ensure table header and body text is legible */
+body.dark-mode.futuristic .detail-table thead th { color: var(--dark-text) !important; opacity:0.95 }
+body.dark-mode.futuristic .detail-table tbody td { color: var(--muted-text) !important; }
+body.dark-mode.futuristic .detail-table tbody tr { border-color: rgba(255,255,255,0.03) }
+body.dark-mode.futuristic .detail-table tbody td a { color: #bfffd6 !important }
+
+/* Row selection checkbox label (if any) and action rows */
+body.dark-mode.futuristic .table-count, body.dark-mode.futuristic .table-pager, body.dark-mode.futuristic .pager-info { color: var(--muted-text) }
+
+/* Search input and placeholder */
+body.dark-mode.futuristic .search-input { background: rgba(255,255,255,0.06); color: var(--dark-text); border:1px solid rgba(255,255,255,0.04) }
+body.dark-mode.futuristic .search-input::placeholder { color: rgba(220,255,220,0.65) }
+
+/* Buttons: ensure text contrast on green buttons */
+body.dark-mode.futuristic .btn, body.dark-mode.futuristic .btn.light { color: #032614 !important; font-weight:700 }
+
+/* Flash messages: stronger, more visible style in dark mode */
+body.dark-mode.futuristic .flash {
+  color: var(--dark-text);
+  background: linear-gradient(180deg, rgba(6,40,24,0.28), rgba(4,26,18,0.20));
+  border: 1px solid rgba(80,220,140,0.06);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0,20,10,0.45);
+}
+body.dark-mode.futuristic .flash-success { color: var(--dark-text) !important; background: linear-gradient(90deg, rgba(6,100,60,0.16), rgba(4,60,36,0.12)) !important; border:1px solid rgba(60,200,120,0.06) !important }
+body.dark-mode.futuristic .flash-error   { color: #ffdede !important; background: linear-gradient(90deg, rgba(80,10,10,0.16), rgba(60,10,10,0.12)) !important; border:1px solid rgba(200,60,60,0.06) !important }
+
+/* Modal readability: lighten inner content and borders so text is visible */
+body.dark-mode.futuristic .detail-modal { background: rgba(0,0,0,0.55); }
+body.dark-mode.futuristic .detail-modal-inner { background: linear-gradient(180deg, rgba(6,30,22,0.96), rgba(4,18,12,0.9)); color: var(--dark-text); }
+body.dark-mode.futuristic .detail-modal .detail-body { color: var(--muted-text); }
+body.dark-mode.futuristic .detail-modal .detail-body div { border-bottom:1px solid rgba(255,255,255,0.02); padding:10px 0 }
+body.dark-mode.futuristic .detail-modal .detail-close { color: var(--dark-text); background: rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.03) }
+/* Modal content: increase contrast and ensure readability */
+body.dark-mode.futuristic .detail-modal { background: rgba(0,0,0,0.6); z-index:10050 }
+body.dark-mode.futuristic .detail-modal-inner { background: linear-gradient(180deg, rgba(6,36,26,0.98), rgba(4,22,14,0.96)); color: #e9ffec; z-index:10060 }
+body.dark-mode.futuristic .detail-modal .detail-body { color: #dfffe8 !important }
+body.dark-mode.futuristic .detail-modal .detail-body div { border-bottom:1px solid rgba(255,255,255,0.03); padding:12px 0 }
+body.dark-mode.futuristic .detail-modal .detail-body strong, body.dark-mode.futuristic .detail-modal .detail-body b { color: #bfffd6 !important; }
+body.dark-mode.futuristic #detail-title { color:#e9ffec !important; font-weight:800; text-shadow:none }
+body.dark-mode.futuristic .detail-modal .detail-close { color:#e9ffec !important; background: rgba(8,30,18,0.35); border:1px solid rgba(255,255,255,0.04) }
+
+/* Ensure scrollbars and overlays don't dim modal content */
+body.dark-mode.futuristic .detail-modal-inner::-webkit-scrollbar { width:12px }
+body.dark-mode.futuristic .detail-modal-inner::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius:8px }
+
+
+/* Increase contrast for headers inside panels */
+body.dark-mode.futuristic .section-title, body.dark-mode.futuristic h2 { color: #dfffe8 !important }
+
+/* make small table labels like employee/branch more readable */
+body.dark-mode.futuristic .detail-table td.col-branch, body.dark-mode.futuristic .detail-table td.col-condition { color: var(--muted-text) !important }
+
+/* Improve visibility of the centered brand logo in dark mode: brighten and add subtle glow */
+body.dark-mode.futuristic .dash-topbar .brand-center img.brand-logo{
+  -webkit-filter: brightness(1.05) saturate(1.05) contrast(1) !important;
+  filter: brightness(1.05) saturate(1.05) contrast(1) !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  /* Softer drop-shadow and reduced brightness to lower contrast */
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.22)) brightness(1.05) saturate(1.05) contrast(1) !important;
+}
+
+/* Login-only: add a soft white backdrop behind the login card logo so lettering is readable */
+body.dark-mode.futuristic .login-card .logo-wrap img {
+  background: rgba(255,255,255,0.92) !important;
+  padding: 4px 8px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22) !important;
+  display: inline-block !important;
+}
+
+/* Dash topbar: keep the brand centered image without the white backdrop so it blends with header */
+body.dark-mode.futuristic .dash-topbar .brand-center img.brand-logo {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Selected table row (when checkbox/row is selected) - improve contrast in dark mode */
+body.dark-mode.futuristic .detail-table tbody tr.row-selected,
+body.dark-mode.futuristic .detail-table tbody tr.row-selected td {
+  /* much brighter selection glow for high visibility in dark mode */
+  background: linear-gradient(90deg, rgba(110,255,190,0.36), rgba(48,180,120,0.28)) !important;
+  color: #ffffff !important;
+  /* lift the row a bit more so it stands out */
+  transform: translateY(-2px);
+  /* very bright layered glow to make the selection unmistakable */
+  box-shadow:
+    0 0 140px 36px rgba(80,255,170,0.42),
+    0 0 320px 72px rgba(60,220,140,0.22),
+    inset 0 0 0 1px rgba(0,0,0,0.12),
+    0 22px 60px rgba(6,30,18,0.60);
+  border-left: 8px solid rgba(120,240,160,0.75) !important;
+  transition: box-shadow 220ms ease, transform 120ms ease;
+  position: relative;
+  z-index: 6;
+  text-shadow: 0 0 14px rgba(160,255,210,0.12);
+}
+body.dark-mode.futuristic .detail-table tbody tr.row-selected td a { color: #f8fff9 !important; }
+body.dark-mode.futuristic .detail-table tbody tr.row-selected .row-select {
+  outline: 2px solid rgba(120,240,160,0.48);
+  box-shadow: 0 0 40px 16px rgba(80,255,170,0.28), 0 0 14px 6px rgba(120,240,160,0.16);
+  border-radius: 50%;
+}
+
+/* Optional: extend glow slightly behind the row for additional halo */
+body.dark-mode.futuristic .detail-table tbody tr.row-selected::after{
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: -8px;
+  bottom: -8px;
+  z-index: 2;
+  pointer-events: none;
+  filter: blur(26px);
+  background: rgba(80,255,170,0.08);
+  border-radius: 8px;
+}
+
+/* Pulse animation for selected row glow (dark mode) - stronger, faster, one-time */
+@keyframes futuristic-pulse-glow {
+  0% {
+    box-shadow: 0 0 140px 36px rgba(80,255,170,0.60), 0 0 320px 64px rgba(60,220,140,0.32), 0 18px 40px rgba(6,30,18,0.56);
+  }
+  50% {
+    box-shadow: 0 0 360px 100px rgba(80,255,170,0.98), 0 0 640px 160px rgba(60,220,140,0.56), 0 32px 96px rgba(6,30,18,0.80);
+  }
+  100% {
+    box-shadow: 0 0 140px 36px rgba(80,255,170,0.60), 0 0 320px 64px rgba(60,220,140,0.32), 0 18px 40px rgba(6,30,18,0.56);
+  }
+}
+
+@keyframes futuristic-pulse-ring {
+  0% { box-shadow: 0 0 36px 12px rgba(80,255,170,0.44), 0 0 10px 4px rgba(120,240,160,0.18); }
+  50% { box-shadow: 0 0 84px 34px rgba(80,255,170,0.72), 0 0 20px 8px rgba(120,240,160,0.30); }
+  100% { box-shadow: 0 0 36px 12px rgba(80,255,170,0.44), 0 0 10px 4px rgba(120,240,160,0.18); }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  body.dark-mode.futuristic .detail-table tbody tr.row-selected,
+  body.dark-mode.futuristic .detail-table tbody tr.row-selected .row-select,
+  body.dark-mode.futuristic .cards .card.highlight {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Fast, one-time pulse on selection: play once and stop (iteration-count:1). Remove left stripe for glow-only highlight. */
+body.dark-mode.futuristic .detail-table tbody tr.row-selected {
+  animation: futuristic-pulse-glow 0.9s ease-in-out 1 !important;
+  border-left: none !important;
+}
+body.dark-mode.futuristic .detail-table tbody tr.row-selected .row-select {
+  animation: futuristic-pulse-ring 0.9s ease-in-out 1 !important;
+}
+
+/* Ensure table and cells allow visible glow (prevent clipping) */
+.detail-table, .detail-table tbody, .detail-table td, .detail-table th { overflow: visible !important; }
+
+/* Apply glow to individual cells as a fallback (some browsers don't render box-shadow on <tr>) */
+body.dark-mode.futuristic .detail-table tbody tr.row-selected td {
+  position: relative !important;
+  z-index: 6 !important;
+  /* very strong, bright cell-level glow to ensure visibility across engines */
+  box-shadow: 0 0 220px 48px rgba(80,255,170,0.72) !important;
+  transition: box-shadow 160ms ease, transform 120ms ease !important;
+  border-left: none !important;
+  animation: futuristic-pulse-glow 0.9s ease-in-out 1 !important;
+}
+
+/* Flash messages: ensure they sit above vignette and are readable */
+body.dark-mode.futuristic .flash { position: relative; z-index: 10080; }
+
+/* Form controls (selects/options/inputs) in dark-mode: ensure dropdowns and option lists are readable
+   Browsers limit styling of native <option>, but these rules improve contrast in supporting engines
+*/
+body.dark-mode.futuristic select,
+body.dark-mode.futuristic input,
+body.dark-mode.futuristic textarea,
+body.dark-mode.futuristic .input-field,
+body.dark-mode.futuristic .detail-modal .detail-body select,
+body.dark-mode.futuristic .detail-modal .detail-body input { 
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+/* Attempt to style option entries (works in some browsers) */
+body.dark-mode.futuristic select option,
+body.dark-mode.futuristic .detail-modal .detail-body select option {
+  background: rgba(0,0,0,0.35) !important;
+  color: var(--dark-text) !important;
+}
+
+/* Improve contrast of the select's opened list where possible (non-standard pseudo element) */
+body.dark-mode.futuristic select::-ms-expand{ filter: none }
+
+
+/* Login card: blend into dark theme when dark-mode is active */
+body.dark-mode.futuristic .login-card {
+  background: linear-gradient(180deg, rgba(6,90,60,0.14), rgba(6,70,48,0.12)) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid rgba(80,240,160,0.18) !important;
+  box-shadow: 0 30px 80px rgba(6,200,120,0.10), inset 0 0 40px rgba(6,200,120,0.04) !important;
+  border-radius: 12px !important;
+  padding: 28px !important;
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+
+body.dark-mode.futuristic .login-card .logo-wrap { background: transparent !important; }
+/* Make the logo image a neon-bright accent in dark mode */
+body.dark-mode.futuristic .login-card .logo-wrap img {
+  filter: brightness(1.05) saturate(1.1) contrast(1) !important;
+  opacity: 1 !important;
+  transform: translateY(-1px);
+}
+body.dark-mode.futuristic .login-card .field-label { color: var(--muted-text) !important; }
+body.dark-mode.futuristic .login-card .field-row input { background: rgba(255,255,255,0.04) !important; color: var(--dark-text) !important; border-bottom: 1px solid rgba(120,240,180,0.06) !important; }
+/* Make the small icons (password toggle / user icon) more visible in dark mode */
+body.dark-mode.futuristic .login-card .icon-btn img.svg-icon,
+body.dark-mode.futuristic .login-card .svg-icon {
+  filter: brightness(2.4) saturate(1.6) !important;
+  opacity: 1 !important;
+}
+body.dark-mode.futuristic .login-card .btn.primary { background: linear-gradient(90deg,#40ff9b,#09c86a) !important; color:#032614 !important; box-shadow:0 14px 40px rgba(20,220,130,0.14) !important }
+
+/* Ensure centered layout spacing adapts in dark mode */
+body.dark-mode.futuristic .center-page{ background: linear-gradient(180deg,#02130b 0%, #062617 60%); }
+
+/* Selected table row in light mode (futuristic theme) - improve visibility when not using dark-mode */
+body.futuristic:not(.dark-mode) .detail-table tbody tr.row-selected,
+body.futuristic:not(.dark-mode) .detail-table tbody tr.row-selected td {
+  /* subtle green-tinted highlight suitable for light backgrounds */
+  background: linear-gradient(90deg, rgba(220,255,230,0.9), rgba(250,255,245,0.95)) !important;
+  color: #062814 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(3,20,12,0.06);
+  border-left: 6px solid rgba(68,194,111,0.30) !important;
+  transition: box-shadow 220ms ease, transform 120ms ease;
+  position: relative;
+  z-index: 6;
+}
+body.futuristic:not(.dark-mode) .detail-table tbody tr.row-selected td a { color: #044c2b !important; }
+body.futuristic:not(.dark-mode) .detail-table tbody tr.row-selected .row-select {
+  outline: 2px solid rgba(68,194,111,0.22);
+  box-shadow: 0 0 12px 6px rgba(68,194,111,0.06);
+  border-radius: 50%;
+}
+body.futuristic:not(.dark-mode) .detail-table tbody tr.row-selected::after{
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: -6px;
+  bottom: -6px;
+  z-index: 2;
+  pointer-events: none;
+  filter: blur(10px);
+  background: rgba(68,194,111,0.04);
+  border-radius: 6px;
+}
+/* Avoid replaying dark-mode pulse animation in light mode */
+body.futuristic:not(.dark-mode) .detail-table tbody tr.row-selected { animation: none !important; }
+
+/* Stronger overrides for browsers that prefer cell backgrounds (Brave/Chromium) */
+body.futuristic:not(.dark-mode) .table-wrap.inner-scroll .detail-table tbody tr.row-selected td {
+  background: linear-gradient(90deg, rgba(220,255,230,0.95), rgba(250,255,245,0.98)) !important;
+  color: #062814 !important;
+  box-shadow: 0 6px 18px rgba(3,20,12,0.06) !important;
+  border-left: 6px solid rgba(68,194,111,0.30) !important;
+}
+/* Remove the thin separator so highlight looks contiguous */
+body.futuristic:not(.dark-mode) .table-wrap.inner-scroll .detail-table tbody tr.row-selected td {
+  border-bottom: none !important;
+}
+/* Ensure links inside highlighted rows remain readable */
+body.futuristic:not(.dark-mode) .table-wrap.inner-scroll .detail-table tbody tr.row-selected td a { color: #044c2b !important; }
+
+/* For maximum specificity: target each cell using direct descendant chain */
+body.futuristic:not(.dark-mode) .table-wrap.inner-scroll .detail-wrap .detail-table tbody tr.row-selected > td {
+  background-image: none !important;
+  background-color: rgba(235,255,242,0.92) !important;
+}
+
+
+/* Fix admin_logs: inline white panels produced by admin_logs.php
+   Target white-background inline-styled divs and the generated log entry blocks */
+body.dark-mode.futuristic .dash-main > div[style*="background:#fff"],
+body.dark-mode.futuristic .dash-main form#log-list-form > div[style*="background:#fff"],
+body.dark-mode.futuristic .dash-main form#log-list-form div[style*="background:#fff"] {
+  background: linear-gradient(180deg, rgba(8,56,38,0.26), rgba(6,44,30,0.20)) !important;
+  color: var(--dark-text) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.48) !important;
+  border: 1px solid rgba(60,200,140,0.05) !important;
+}
+
+/* Ensure preformatted JSON inside log entries is readable */
+body.dark-mode.futuristic .dash-main pre {
+  color: var(--muted-text) !important;
+  background: transparent !important;
+  border-left: 3px solid rgba(120,240,170,0.03) !important;
+  padding-left: 12px !important;
+}
+
+/* Entry meta (time/type) should be clearly visible */
+body.dark-mode.futuristic .dash-main .log-checkbox + div > div,
+body.dark-mode.futuristic .dash-main .log-checkbox + div > div { color: rgba(200,255,220,0.85) !important }
+
+/* Buttons area in admin_logs: keep strong contrast */
+body.dark-mode.futuristic .dash-main .btn.light{ background: linear-gradient(90deg,#bdf8c9,#70e08a) !important; color:#042614 !important }
+
+/* Light-mode fixes specifically for admin_logs page */
+body.futuristic:not(.dark-mode) .dash-main.admin-logs{
+  background: #f6f7f8; /* soft pale page background */
+  color: #062814; /* dark text */
+}
+
+body.futuristic:not(.dark-mode) .dash-main.admin-logs h2,
+body.futuristic:not(.dark-mode) .dash-main.admin-logs .section-title { color: #062814 !important }
+
+/* ensure the inline white panels remain white and readable in light mode */
+body.futuristic:not(.dark-mode) .dash-main.admin-logs > div[style*="background:#fff"],
+body.futuristic:not(.dark-mode) .dash-main.admin-logs form#log-list-form > div[style*="background:#fff"],
+body.futuristic:not(.dark-mode) .dash-main.admin-logs form#log-list-form div[style*="background:#fff"] {
+  background: #ffffff !important;
+  color: #062814 !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06) !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+}
+
+/* preformatted JSON readability in light mode */
+body.futuristic:not(.dark-mode) .dash-main.admin-logs pre{
+  color: #064225 !important;
+  background: transparent !important;
+  border-left: 3px solid rgba(0,160,80,0.06) !important;
+  padding-left: 12px !important;
+}
+
+/* buttons in the admin logs toolbar */
+body.futuristic:not(.dark-mode) .dash-main.admin-logs .btn.light{ background: linear-gradient(90deg,#bdf8c9,#70e08a) !important; color:#042614 !important }
+
+
+/* Override inline white panels (admin pages) so they match dark-mode theme
+   Targets direct panel divs inside sections which use inline background:#fff styles */
+/* Light-mode button visibility fixes: ensure action buttons remain visible
+   on pale backgrounds by adding stronger background, border and subtle shadow. */
+body.futuristic:not(.dark-mode) .dash-main .btn {
+  background: linear-gradient(90deg,#1f8f3a,#11843a) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
+  text-shadow: none !important;
+}
+
+/* Keep the lighter 'btn.light' variant discernible by giving it
+   a slightly brighter green but a visible border and shadow. */
+body.futuristic:not(.dark-mode) .dash-main .btn.light {
+  background: linear-gradient(90deg,#8fe9b0,#4ccf79) !important;
+  color: #052614 !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06) !important;
+}
+
+/* Focus state to help keyboard users spot the button on pale backgrounds */
+body.futuristic:not(.dark-mode) .dash-main .btn:focus {
+  outline: 3px solid rgba(60,140,80,0.18) !important;
+  outline-offset: 2px !important;
+}
+body.dark-mode.futuristic .dash-main .section > div,
+body.dark-mode.futuristic .dash-main .section > .panel,
+body.dark-mode.futuristic .dash-main .section .card,
+body.dark-mode.futuristic .dash-main .section .inline-stat {
+  background: linear-gradient(180deg, rgba(8,56,38,0.28), rgba(6,44,30,0.22)) !important;
+  color: var(--dark-text) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45) !important;
+  border: 1px solid rgba(60,200,120,0.06) !important;
+}
+
+/* Also target any inline-styled white backgrounds inside .dash-main (modals / add/edit forms) */
+body.dark-mode.futuristic .dash-main [style*="background:#fff"] {
+  background: linear-gradient(180deg, rgba(8,56,38,0.26), rgba(6,44,30,0.20)) !important;
+  color: var(--dark-text) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.52) !important;
+  border: 1px solid rgba(60,200,140,0.06) !important;
+}
+
+/* Make inputs inside those panels darker and readable */
+body.dark-mode.futuristic .dash-main input,
+body.dark-mode.futuristic .dash-main textarea,
+body.dark-mode.futuristic .dash-main select,
+body.dark-mode.futuristic .dash-main .input-field {
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  box-shadow: none !important;
+}
+
+/* Dashboard font-size adjustments: lower overall dashboard font sizes and table text */
+.dash-main{ font-size:14px; }
+.dash-main .section-title{ font-size:30px !important; }
+.dash-main .card-num{ font-size:20px !important; }
+.dash-main .card-sub{ font-size:13px !important; }
+.dash-main .inline-stat .stat-num{ font-size:20px !important; }
+
+/* Data tables: reduce heading and cell font sizes for hardware/software/contracts views */
+.dash-main .detail-table thead th{ font-size:13px !important; padding:8px 12px !important; }
+.dash-main .detail-table tbody td{ font-size:13px !important; padding:10px 12px !important; }
+
+/* Smaller pager, counts, and controls */
+.dash-main .table-count, .dash-main .pager-info, .dash-main .pager-button{ font-size:13px !important; }
+.dash-main .search-input, .dash-main .search-btn{ font-size:13px !important; }
+.dash-main .btn{ font-size:13px !important; padding:8px 12px !important; }
+
+/* Make compact adjustments on narrower viewports */
+@media (max-width:900px){
+  .dash-main{ font-size:13px; }
+  .dash-main .section-title{ font-size:26px !important; }
+  .dash-main .detail-table thead th, .dash-main .detail-table tbody td{ font-size:12px !important; padding:8px 10px !important; }
+}
+
+@media (max-width:520px){
+  .dash-main{ font-size:12px; }
+  .dash-main .section-title{ font-size:22px !important; }
+  .dash-main .detail-table thead th, .dash-main .detail-table tbody td{ font-size:11px !important; padding:6px 8px !important; }
+}
+
+/* Topbar clock (created by assets/js/main.js -> .np-clock) */
+.topbar-inner{ position: relative; }
+.topbar-inner .np-clock{
+  position: absolute;
+  left: 18px;
+  right: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight:700;
+  font-size:14px;
+  line-height:1;
+  color: #032814;
+  background: linear-gradient(90deg,#bfffd6,#70e08a);
+  box-shadow: 0 6px 18px rgba(0,40,20,0.18), inset 0 -2px 6px rgba(255,255,255,0.06);
+  border: 1px solid rgba(0,0,0,0.06);
+  z-index: 10030;
+}
+.topbar-inner .np-clock:hover{ transform: translateY(-52%); }
+
+/* Dark-mode variant: neon-green pill with high contrast text */
+body.dark-mode.futuristic .topbar-inner .np-clock{
+  color: #01220a;
+  background: linear-gradient(90deg,#5af095,#0fb46a);
+  box-shadow: 0 8px 30px rgba(6,180,110,0.14), 0 0 24px rgba(8,220,140,0.06) inset;
+  border: 1px solid rgba(30,160,90,0.12);
+}
+
+/* Ensure clock stacks correctly on small screens (move inside topbar content) */
+@media (max-width:900px){
+  .topbar-inner .np-clock{ left:12px; right:auto; top:50%; transform:translateY(-50%); font-size:13px; padding:6px 10px }
+}
+
+/* Ensure clock text is dark in light mode */
+body.futuristic:not(.dark-mode) .topbar-inner .np-clock{
+  color: #032814 !important;
+}
+
+/* Position dark-mode toggle on the right side of the topbar */
+/* Position dark-mode toggle on the right side of the topbar
+   Use stronger rules to prevent it from stretching full-width */
+.topbar-inner #dark-toggle{
+  position: absolute !important;
+  right: 18px !important;
+  left: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 12px !important;
+  border-radius: 20px !important;
+  z-index: 10030 !important;
+  width: auto !important;
+  max-width: 240px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  background: linear-gradient(90deg,#bfffd6,#70e08a) !important;
+  color: #032814 !important;
+  box-shadow: 0 6px 18px rgba(0,40,20,0.18), inset 0 -2px 6px rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+}
+.topbar-inner #dark-toggle img.svg-icon{ width:20px; height:20px; margin-right:8px; flex:0 0 auto }
+.topbar-inner #dark-toggle .toggle-label{ display:inline-block; vertical-align:middle; font-weight:700; font-size:14px }
+
+/* Dark-mode variant to match topbar clock neon look */
+body.dark-mode.futuristic .topbar-inner #dark-toggle{
+  background: linear-gradient(90deg,#5af095,#0fb46a) !important;
+  color: #01220a !important;
+  box-shadow: 0 8px 30px rgba(6,180,110,0.14), 0 0 24px rgba(8,220,140,0.06) inset !important;
+  border: 1px solid rgba(30,160,90,0.12) !important;
+}
+
+@media (max-width:900px){
+  .topbar-inner #dark-toggle{ right:12px; padding:6px }
+}
+
+
+/* File inputs & buttons inside add/edit forms */
+body.dark-mode.futuristic .dash-main input[type="file"] { background: transparent !important; }
+body.dark-mode.futuristic .dash-main .btn, body.dark-mode.futuristic .dash-main .btn.light { box-shadow: 0 8px 30px rgba(2,90,40,0.14) !important; }
+
+/* Ensure any inline flash/error boxes inside sections adapt */
+body.dark-mode.futuristic .dash-main .section > div .flash-success,
+body.dark-mode.futuristic .dash-main .section > div .flash-error {
+  background: rgba(8,40,24,0.22) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid rgba(0,120,60,0.06) !important;
+}
+
+/* --- Additional responsive helpers for Futuristic theme --- */
+img, picture, video, svg, iframe { max-width:100%; height:auto; display:block; }
+input[type="text"], input[type="password"], textarea, select { width:100%; box-sizing:border-box; }
+
+@media (max-width:520px){
+  .sidebar{ position:fixed; left:0; top:0; bottom:0; width:100%; height:100vh; z-index:12000 }
+  .dash-topbar{ padding:10px 12px; font-size:18px }
+  .topbar-inner .np-clock{ left:8px; font-size:12px; padding:6px 8px }
+  .topbar-inner #dark-toggle{ right:8px; padding:6px 8px }
+  .login-card{ width:100%; max-width:420px; margin:12px; padding:18px }
+  .dash-main{ padding:12px }
+}
+
+@media (max-width:380px){
+  html{ font-size:14px }
+  .section-title{ font-size:20px !important }
+  .dash-main .detail-table thead th, .dash-main .detail-table tbody td{ font-size:11px !important; padding:6px 8px !important }
+}
+
+

@@ -1,0 +1,514 @@
+:root{
+  --green-dark:#0f6b3a;
+  --green:#2ca34a;
+  --muted:#f5f6f7;
+  --accent:#6ad07e;
+  --text:#222;
+}
+*{box-sizing:border-box}
+/* SVG icon helpers */
+.svg-icon{display:inline-block;vertical-align:middle;height:24px;width:24px}
+.card-icon img.svg-icon{height:44px;width:44px}
+.detail-table td.view-cell img.svg-icon{height:20px;width:20px}
+.topbar img.logo-small.svg-icon{height:34px;width:34px}
+html, body {font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0; color:var(--text); background: #fff; overflow-x:hidden}
+.topbar{background:var(--green-dark); color:#fff; padding:26px 32px; font-size:34px; font-weight:700}
+.center-page{display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 76px)}
+.login-card{width:460px; background:#fff; border:3px solid var(--green); border-radius:18px; padding:36px 46px; box-shadow:0 8px 18px rgba(0,0,0,0.05)}
+.logo-wrap{display:flex; justify-content:center; margin-bottom:18px}
+.login-form{margin-top:8px}
+.field{display:block; margin:18px 0}
+.field-label{display:block; margin-bottom:8px; color:#666}
+.field-row{display:flex; align-items:center; gap:8px}
+.field-row input{flex:1; border:0; border-bottom:2px solid #111; padding:8px 6px; font-size:16px; outline:none}
+.icon{font-size:18px; color:#333}
+.icon-btn{background:transparent;border:0; cursor:pointer;font-size:16px}
+.btn{display:block; width:100%; padding:12px 18px; border-radius:26px; border:0; font-size:16px; cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,var(--accent),var(--green)); color:#fff}
+/* topbar small controls: keep dark-toggle and sidebar-toggle inline and compact */
+/* Compact topbar controls: smaller, pill buttons and grouped away from the edge */
+#sidebar-toggle, #dark-toggle{ display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:6px 10px; width:auto; min-width:44px; height:36px; border-radius:20px; font-size:14px }
+/* make sidebar toggle a compact icon placed left of the dark toggle */
+#sidebar-toggle{ margin:0 8px 0 0; padding:6px; width:36px; height:36px; border-radius:18px; justify-content:center }
+#sidebar-toggle .btn-label{ font-size:16px; line-height:1 }
+#dark-toggle{ padding:6px 10px }
+/* Right-align topbar controls, keep them slightly inset from the edge and above the centered brand */
+.topbar-controls{ margin-left:auto; margin-right:20px; display:flex; align-items:center; gap:10px; position:relative; z-index:130; }
+.topbar-controls > button{ box-shadow:0 4px 14px rgba(0,0,0,0.06); }
+/* keep the injected clock visible but behind controls */
+.topbar-inner .np-clock{ position:relative; z-index:80; margin-left:12px }
+
+/* Floating sidebar toggle: fixed to bottom-right of the viewport as requested */
+#sidebar-toggle{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  margin:0;
+  z-index:160;
+  width:48px;
+  height:48px;
+  border-radius:24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(90deg, var(--green), var(--green-dark));
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:0 8px 26px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.02);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+#sidebar-toggle:hover{ transform:translateY(-2px); box-shadow:0 12px 36px rgba(0,0,0,0.36); filter:brightness(1.03); }
+
+/* Reduce size and reposition on very small screens so it doesn't block content */
+@media (max-width:420px){
+  #sidebar-toggle{ right:12px; bottom:12px; width:40px; height:40px; border-radius:20px }
+}
+
+/* Dashboard */
+.dashboard-body{min-height:100vh}
+.sidebar{position:fixed; left:0; top:0; bottom:0; width:240px; background:var(--green-dark); color:#fff; padding:28px 18px; box-shadow:2px 0 8px rgba(0,0,0,0.06)}
+.sidebar-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
+.sidebar-brand .brand-icon{width:36px;height:36px;flex:0 0 36px;border-radius:6px;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='8' height='8' fill='%23ffffff' rx='1'/><rect x='13' y='3' width='8' height='8' fill='%23ffffff' rx='1'/><rect x='3' y='13' width='8' height='8' fill='%23ffffff' rx='1'/><rect x='13' y='13' width='8' height='8' fill='%23ffffff' rx='1'/></svg>")}
+.sidebar-brand .brand-text{display:inline-block}
+.side-nav{display:flex;flex-direction:column}
+.side-nav a{display:inline-flex !important;align-items:center;gap:12px;color:#e9f3ea;padding:10px 12px;text-decoration:none;border-radius:8px;font-weight:600;width:100%;box-sizing:border-box}
+.side-nav a:hover{background:rgba(255,255,255,0.03)}
+.side-nav a{transition:background .18s ease, transform .12s ease;}
+.side-nav a .nav-icon{transition:background .18s ease, transform .18s ease, opacity .12s ease}
+.side-nav a.active{background:rgba(255,255,255,0.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.02);}
+.side-nav a.active .nav-icon{transform:scale(1.05);opacity:1}
+.side-nav .submenu-toggle{cursor:pointer}
+.side-nav .nav-icon{width:28px;height:28px;flex:0 0 28px;display:inline-flex;background-repeat:no-repeat;background-size:contain;opacity:0.95;margin-right:8px;align-items:center;justify-content:center;background-color:rgba(255,255,255,0.06);border-radius:6px}
+.side-nav a > span:last-child{flex:1}
+.side-nav a, .side-nav .submenu a{line-height:28px}
+.side-nav .submenu{padding-left:8px}
+.side-nav .has-sub > a.submenu-toggle{display:flex;align-items:center}
+.side-nav .nav-home{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M12 3l9 8h-3v8h-12v-8h-3z'/></svg>")}
+.side-nav .nav-user{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20a10 10 0 0 1 20 0z'/></svg>")}
+.side-nav .nav-cats{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='8' height='8' fill='%23ffffff'/><rect x='13' y='3' width='8' height='8' fill='%23ffffff'/><rect x='3' y='13' width='8' height='8' fill='%23ffffff'/><rect x='13' y='13' width='8' height='8' fill='%23ffffff'/></svg>")}
+.side-nav .nav-logout{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M16 13v-2H7V8l-5 4 5 4v-3zM20 3h-8v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z'/></svg>")}
+.side-nav .nav-settings{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54A.5.5 0 0 0 13.5 2h-3a.5.5 0 0 0-.49.42l-.36 2.54c-.58.22-1.12.52-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.88a.5.5 0 0 0 .12.63l2.03 1.58c-.04.3-.06.61-.06.94s.02.64.06.94L2.83 15.55a.5.5 0 0 0-.12.63l1.92 3.32c.14.24.43.34.68.24l2.39-.96c.5.42 1.04.72 1.62.94l.36 2.54c.05.25.26.42.49.42h3c.23 0 .44-.17.49-.42l.36-2.54c.58-.22 1.12-.52 1.62-.94l2.39.96c.25.1.54 0 .68-.24l1.92-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z'/></svg>")}
+.side-nav .nav-add{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z'/></svg>")}
+.side-nav .nav-doc{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM13 3.5L18.5 9H14a1 1 0 0 1-1-1V3.5z'/></svg>")}
+.dash-topbar{margin-left:240px; height:72px; background:var(--green); display:flex; align-items:center; justify-content:center; position:relative}
+.brand-center{max-width:1000px}
+.dash-main{margin-left:240px; padding:28px 40px 80px; background:var(--muted); min-height:calc(100vh - 72px); overflow-x:hidden !important}
+/* prevent page-level horizontal scroll; prefer inner scrollbars inside panels */
+.dash-main{overflow-x:hidden}
+
+/* Standardize action buttons inside dashboard/main areas to match "Add" green */
+.dash-main .btn{background:#28a745 !important;color:#fff !important;border:none !important;padding:8px 14px !important;border-radius:6px !important;text-decoration:none !important;display:inline-flex !important;align-items:center;gap:8px;width:auto !important}
+.dash-main .btn[disabled]{opacity:0.6;cursor:not-allowed}
+.dash-main a.btn{line-height:1}
+.dash-main .btn.light{background:#a3d9a3 !important;color:#fff !important}
+.section{max-width:1100px; margin:18px auto 36px}
+.section-title{text-align:center; font-size:36px; letter-spacing:1px; margin:8px 0 18px}
+.cards{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+.card{background:#fff; padding:18px; border-radius:12px; display:flex; align-items:center; gap:14px; box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.card-icon{width:56px;height:56px;border-radius:50%;background:#eaf8ee; display:flex;align-items:center;justify-content:center;font-size:20px}
+.card-body{flex:1}
+.card-num{font-size:26px; font-weight:700}
+.card-sub{color:#8a8a8a}
+.card.highlight{background:linear-gradient(180deg,#e8ffed,#bff2bd); border:1px solid #8fe08f}
+.two-column{display:grid; grid-template-columns:1fr 1fr; gap:26px}
+.cards.single{display:block}
+.card.small{display:flex; align-items:center; gap:14px; padding:18px}
+
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .two-column{grid-template-columns:1fr}
+  .sidebar{position:relative;width:100%;height:auto}
+  .dash-topbar{margin-left:0}
+  .dash-main{margin-left:0}
+}
+
+/* Collapsed sidebar state (icons only) — default collapsed on desktop, expands on hover */
+@media (min-width:900px) {
+  /* default collapsed look */
+  .sidebar{ width:72px; transition:width .18s ease; overflow:hidden }
+  .sidebar .sidebar-brand .brand-text{ display:none }
+  .side-nav a .nav-text{ opacity:0; pointer-events:none; transition:opacity .12s linear }
+
+  /* expand when hovering */
+  .sidebar:hover{ width:240px }
+  .sidebar:hover .side-nav a .nav-text{ opacity:1; pointer-events:auto }
+
+  /* shift content when expanded */
+  .dash-topbar, .dash-main{ margin-left:72px; transition:margin-left .18s ease }
+  .sidebar:hover ~ .dash-topbar, .sidebar:hover ~ .dash-main{ margin-left:240px }
+
+  /* keep explicit collapsed class behavior as an alternative */
+  .sidebar.collapsed{ width:64px !important; padding-left:10px; padding-right:10px }
+  .sidebar.collapsed .brand-text{ display:none }
+  .sidebar.collapsed .side-nav a span:last-child{ display:none }
+  .sidebar.collapsed .sidebar-brand .brand-icon{ margin-right:0 }
+  body.sidebar-collapsed .dash-topbar{ margin-left:64px }
+  body.sidebar-collapsed .dash-main{ margin-left:64px }
+
+  /* programmatic collapse via body class (used by JS on focus) */
+  body.sidebar-collapsed .sidebar{ width:72px }
+  body.sidebar-collapsed .side-nav a .nav-text{ opacity:0; pointer-events:none }
+
+  /* tooltip for collapsed sidebar using title attr */
+  .sidebar.collapsed .side-nav a{ position:relative }
+  .sidebar.collapsed .side-nav a:hover::after{ content:attr(title); position:absolute; left:72px; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.8); color:#fff; padding:6px 10px; border-radius:6px; white-space:nowrap; font-size:13px; z-index:1300; box-shadow:0 6px 20px rgba(0,0,0,0.25) }
+}
+
+/* subtle card hover */
+.card{transition:transform .12s ease, box-shadow .12s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+
+/* reduced motion support */
+@media (prefers-reduced-motion: reduce){
+  .side-nav a, .card{transition:none}
+}
+
+/* small screens: make sidebar toggleable and overlay instead of shifting layout */
+@media(max-width:700px){
+  /* Default: hide the sidebar on small screens and present it as an overlay when opened */
+  .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);z-index:1200;transition:transform .18s ease}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar.hidden{transform:translateX(-100%)}
+  /* when sidebar is open, add an overlay behind it using a body class */
+  body.sidebar-open::before{ content:''; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:1190 }
+  /* show the topbar toggle button on smaller screens */
+  #sidebar-toggle{ display:inline-flex !important; align-items:center; justify-content:center; padding:8px 10px; border-radius:8px; font-size:16px }
+  .dash-topbar{margin-left:0}
+  .dash-main{margin-left:0}
+}
+
+/* Fully hide the sidebar when `body.sidebar-hidden` is set (desktop) */
+@media (min-width:900px) {
+  body.sidebar-hidden .sidebar{ transform: translateX(-110%); transition:transform .18s ease; }
+  body.sidebar-hidden .dash-topbar, body.sidebar-hidden .dash-main{ margin-left:0; transition:margin-left .18s ease }
+  /* prevent hover from expanding when fully hidden */
+  body.sidebar-hidden .sidebar:hover{ transform: translateX(-110%) !important }
+}
+
+  /* Dashboard: move inline layout styles here to keep templates clean */
+  /* more breathing room for the stat and content area */
+  .inline-stat.center{margin:40px auto 24px !important;display:flex;justify-content:center}
+  .content-wrap{background:#fff;padding:32px 24px;border-radius:8px}
+  .content-wrap{overflow:visible}
+
+  /* increase table cell padding for readability */
+  .detail-table thead th{ padding:12px 14px; }
+  .detail-table tbody td{ padding:12px 14px; }
+
+  /* table cell wrapping: body cells can wrap, header cells should not stack characters vertically */
+  .detail-table thead th { white-space: nowrap; overflow-wrap: normal; }
+  .detail-table td { white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+
+  /* reusable button row inside content-wrap */
+  .content-wrap .btn-row{ display:flex; gap:8px; align-items:center; margin:12px 0 12px; }
+  /* header inner (replaces inline styles) */
+  .topbar-inner{display:flex;align-items:center;gap:12px;width:100%;max-width:1000px;margin:0 auto;padding:0 20px; position:relative}
+
+  /* Center the brand/logo visually in the topbar regardless of left/right controls */
+  .brand-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;max-width:1000px;width:auto;padding:0;margin:0;z-index:5}
+
+  /* flash messages moved to stylesheet */
+  .flash-wrap{max-width:1100px;margin:12px auto;padding:0 10px}
+  .flash{padding:10px;border-radius:6px}
+  .flash-success{background:#e6f7ea;border:1px solid #b7e0bf;color:#0a662a}
+  .flash-error{background:#fff4f4;border:1px solid #f1c2c2;color:#8a1f1f}
+
+  /* search form and inputs */
+  .search-form{margin-bottom:12px;display:flex;gap:8px;align-items:center}
+  .search-input{flex:1;padding:8px;border:1px solid #ddd;border-radius:4px}
+  .search-btn{padding:8px 12px}
+
+  /* table wrapper + footer: allow horizontal scrolling when table is wider than container */
+  .table-wrap{width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;position:relative;padding-bottom:18px}
+  /* make the inner scrollbar visually prominent inside the white panel (like requested format) */
+  .table-wrap{ -ms-overflow-style:scrollbar; scrollbar-color: rgba(0,0,0,0.14) rgba(0,0,0,0.03); }
+  .table-wrap::-webkit-scrollbar{height:14px}
+  .table-wrap::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.14);border-radius:9px}
+  .table-wrap::-webkit-scrollbar-track{background:rgba(0,0,0,0.03);border-radius:9px}
+  /* ensure the scrollbar area does not get clipped by rounded container corners */
+  .content-wrap{overflow:visible}
+  /* older templates use .detail-wrap around tables; ensure they scroll too */
+  .detail-wrap{width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;display:block;position:relative;padding-bottom:8px;scrollbar-gutter:stable both-edges;margin-bottom:0}
+  /* make scrollbars visible and usable across browsers */
+  .detail-wrap{ -ms-overflow-style:scrollbar; scrollbar-color: rgba(0,0,0,0.18) transparent; }
+  .detail-wrap::-webkit-scrollbar{height:12px}
+  .detail-wrap::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.18);border-radius:8px}
+    /* For software/contracts tables: default is to fit and truncate, but when a wrapper requests an inner scroll
+      we'll force a wide table and inner scrollbar (matches hardware behavior) */
+    .detail-wrap table{width:100%;table-layout:fixed;border-collapse:collapse}
+    .detail-table thead th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .detail-table td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* allow specific columns to wrap if needed (assignee/group) */
+    .detail-table td:nth-child(6), .detail-table td:nth-child(7) { white-space:normal; overflow-wrap:anywhere }
+    /* Force columns inside detail-wrap to be allowed to shrink (override earlier min-widths). For inner-scroll
+      we will override this locally to allow the wide table to create an inner scrollbar. */
+    .detail-wrap .detail-table th, .detail-wrap .detail-table td { min-width:0 !important; }
+
+    /* Inner-scroll variant: allow the panel to scroll horizontally when table is wider
+      than the available space. Ensure the inner table can expand to its content
+      width (so columns don't compress) while the outer wrapper scrolls. */
+    .table-wrap.inner-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch }
+    .table-wrap.inner-scroll .detail-wrap { overflow-x:auto; padding-bottom:14px; }
+    .table-wrap.inner-scroll .detail-wrap .detail-table { width: max-content; min-width:100%; table-layout:auto; }
+    .table-wrap.inner-scroll .detail-wrap .detail-table thead th,
+    .table-wrap.inner-scroll .detail-wrap .detail-table tbody td { white-space:nowrap; padding:14px 18px; }
+    /* make scrollbar area visible inside the white panel and avoid clipping */
+    .table-wrap.inner-scroll { padding-bottom: 18px; }
+    /* Visual selection highlight for debug/UX */
+    .detail-table tr.row-selected { background: #e8f7ef !important; }
+    .table-wrap.inner-scroll .detail-table {
+      min-width: 0; /* avoid forcing a large width that breaks layout */
+      width: 100%;
+      table-layout: auto;
+    }
+    /* provide a small extra right margin so the last column and any small
+       column-action (e.g. File) can be scrolled fully into view without
+       being partially hidden under the scrollbar/edge */
+    .table-wrap.inner-scroll .detail-table { margin-right: 32px; }
+    /* allow cells inside inner-scroll to size naturally but avoid breaking the layout */
+    .table-wrap.inner-scroll .detail-table th,
+    .table-wrap.inner-scroll .detail-table td {
+      min-width: 0 !important;
+      white-space: nowrap; /* keep cells on a single line to make scrollbar useful when needed */
+    }
+    /* Ensure the inner scrollbar track is visible inside the white panel */
+    .table-wrap.inner-scroll::-webkit-scrollbar{height:12px}
+    .table-wrap.inner-scroll::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.18);border-radius:8px}
+  /* reasonable minimums for columns (will still allow horizontal scroll) */
+  .detail-table th.col-status, .detail-table td.col-status { min-width:90px; }
+  .detail-table th.col-branch, .detail-table td.col-branch { min-width:110px; }
+  .detail-table th.col-condition, .detail-table td.col-condition { min-width:90px; }
+  .table-footer{margin-top:24px;display:flex;justify-content:space-between;align-items:center;color:#333}
+  .table-count{color:#666}
+  .table-pager{display:flex;align-items:center;gap:6px}
+  .pager-link{margin:0 6px;color:var(--green-dark);text-decoration:none}
+  .pager-current{margin:0 6px;padding:4px 8px;background:#eee;border-radius:4px}
+  /* ensure view-cell sizing and pointer are controlled by CSS (remove inline style reliance) */
+  .detail-table td.view-cell, .detail-table th.view-cell { width:48px; min-width:48px; cursor:pointer; text-align:center; white-space:nowrap; }
+  /* Ensure inline SVG view-icons are visible and use a strong contrasting color */
+  .detail-table td.view-cell svg.svg-icon,
+  .detail-table td.view-cell .svg-icon { width:20px; height:20px; display:inline-block; vertical-align:middle; }
+  .detail-table td.view-cell svg.svg-icon * { stroke:#004d2b !important; fill:#004d2b !important; opacity:1 !important; }
+
+    /* Strongly scoped view-badge wrapper to ensure consistent circular badge
+      and centered inner SVG across themes and browsers */
+    /* Cleaner circular badge and centered icon for the view-cell */
+    .detail-table td.view-cell .view-badge{
+      display:inline-flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      width:36px !important;
+      height:36px !important;
+      border-radius:50% !important;
+      /* subtle, light-mode friendly translucent background so underlying
+        defective row color can slightly show through (improves parity with dark mode) */
+      background: rgba(247,255,247,0.62) !important;
+      border:1px solid rgba(6,77,43,0.06) !important;
+      padding:0 !important;
+      margin:0 auto !important;
+      position:relative !important; /* enable pseudo-element positioning */
+      /* reduced glow for light mode */
+      box-shadow: 0 0 6px rgba(124,255,74,0.06), 0 0 10px rgba(60,255,120,0.04) !important;
+    }
+    .detail-table td.view-cell .view-badge .svg-icon{
+      width:18px !important;
+      height:18px !important;
+      max-width:18px !important;
+      max-height:18px !important;
+      display:inline-block !important;
+      margin:0 !important;
+      /* inline-block keeps vertical-align applicable (fixes lint warning)
+         and centers the image inside the inline-flex badge */
+      vertical-align:middle !important;
+      background:none !important;
+      border:none !important;
+      padding:0 !important;
+      object-fit:contain !important;
+      /* tone down color/brightness for PNG fallbacks */
+      filter: brightness(0.92) saturate(0.7) !important;
+      position:relative !important;
+      z-index:0 !important; /* sit below the center dot */
+    }
+
+    /* Centered dark dot for visibility in light-mode. Kept small and subtle. */
+    .detail-table td.view-cell .view-badge::after{
+      content:'' !important;
+      position:absolute !important;
+      left:50% !important;
+      top:50% !important;
+      transform:translate(-50%,-50%) !important;
+      width:8px !important;
+      height:8px !important;
+      border-radius:50% !important;
+      background:#052b1a !important; /* darker small dot */
+      box-shadow:0 0 0 4px rgba(6,77,43,0.09) !important; /* slightly stronger ring */
+      z-index:2 !important; /* above the image */
+      pointer-events:none !important;
+    }
+
+    /* Lighter center dot for dark mode so it remains visible but subtle */
+    body.dark-mode.futuristic .detail-table td.view-cell .view-badge::after,
+    body.dark-mode .detail-table td.view-cell .view-badge::after{
+      background: rgba(170, 255, 200, 0.95) !important; /* pale mint */
+      box-shadow: 0 0 0 4px rgba(60,255,160,0.06) !important;
+    }
+    .detail-table td.view-cell .view-badge .svg-icon * {
+      stroke:none !important;
+    }
+
+    /* Override theme rules that target .svg-icon directly (theme file loads later).
+       Use a more specific selector including .view-badge so we can reset unwanted
+       background/border/box-shadow applied by the theme. */
+    body.futuristic:not(.dark-mode) .detail-table td.view-cell .view-badge .svg-icon,
+    body.futuristic:not(.dark-mode) .detail-table td.view-cell .view-badge img.svg-icon{
+      background:none !important;
+      border:none !important;
+      box-shadow:none !important;
+      padding:0 !important;
+    }
+    body.dark-mode.futuristic .detail-table td.view-cell .view-badge .svg-icon,
+    body.dark-mode.futuristic .detail-table td.view-cell .view-badge img.svg-icon{
+      background:none !important;
+      border:none !important;
+      box-shadow:none !important;
+      padding:0 !important;
+    }
+     /* Ensure our badge visuals stay even when theme rules run later -- use translucent background
+       so defective (red) row color can show through in light mode */
+     body.futuristic:not(.dark-mode) .detail-table td.view-cell .view-badge{ background: rgba(247,255,247,0.62) !important; box-shadow: 0 0 6px rgba(124,255,74,0.06), 0 0 10px rgba(60,255,120,0.04) !important; }
+    body.dark-mode.futuristic .detail-table td.view-cell .view-badge{ background:transparent !important; box-shadow: 0 0 8px rgba(124,255,74,0.18), 0 0 18px rgba(60,255,120,0.12) !important; }
+    body.futuristic:not(.dark-mode) .detail-table td.view-cell .view-badge .svg-icon{ background:none !important; border:none !important; filter: brightness(0.92) saturate(0.7) !important; }
+    body.dark-mode.futuristic .detail-table td.view-cell .view-badge .svg-icon{ background:none !important; border:none !important; filter: none !important; }
+
+    /* Specifically reduce badge opacity on defective rows so the red shows through more */
+    .detail-table tbody tr.defective .view-badge{ background: rgba(247,80,80,0.16) !important; }
+    /* Specifically reduce badge opacity on expired rows so the orange shows through more */
+    .detail-table tbody tr.expired .view-badge{ background: rgba(255,165,0,0.12) !important; }
+
+/* NOTE: removed legacy fallback dot to avoid duplicate/overlapping icons.
+  Inline SVGs are used for the view affordance and styled via
+  .detail-table td.view-cell svg.svg-icon. If you need a non-SVG fallback,
+  add the class `no-svg` to the cell server-side and style .view-cell.no-svg::before */
+.detail-table td.view-cell{ position:relative }
+
+
+/* view-cell icons use standard svg-icon sizing (keep defaults) */
+
+  /* Prevent Department / Division from stacking vertically on small content widths */
+  .detail-table th:nth-child(9), .detail-table td:nth-child(9),
+  .detail-table th:nth-child(10), .detail-table td:nth-child(10) {
+    white-space:nowrap; overflow-wrap:normal; word-break:normal; min-width:140px;
+  }
+
+  /* Slightly more breathing room in table cells for readability */
+  .detail-table thead th{ padding:14px 16px; }
+  .detail-table tbody td{ padding:12px 16px; }
+  /* modal styles moved to stylesheet */
+  .detail-modal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;z-index:1000}
+  .detail-modal[aria-hidden="false"]{display:flex}
+  .detail-modal-inner{background:#fff;max-width:760px;width:90%;padding:18px;border-radius:8px;position:relative;box-sizing:border-box;max-height:80vh;overflow:auto}
+  .detail-close{position:absolute;right:12px;top:12px;border:none;background:#eee;padding:6px 8px;border-radius:4px;cursor:pointer}
+  .detail-body{margin-top:12px;line-height:1.5;color:#333;overflow:auto;max-height:calc(80vh - 120px);box-sizing:border-box;padding-bottom:12px}
+  .detail-more{margin-top:8px;color:#555}
+
+  /* Confirm modal (logout, commit, delete) - redesigned */
+  .confirm-modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.56);backdrop-filter:blur(6px) saturate(120%);align-items:center;justify-content:center;z-index:999999;padding:20px}
+  .confirm-modal[aria-hidden="false"]{display:flex}
+  .confirm-modal-inner{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));max-width:720px;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+  .confirm-modal-header{display:flex;align-items:center;gap:12px;padding:18px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+  .confirm-modal-header strong{font-size:18px;color:#e9eef8}
+  .confirm-modal-header .confirm-icon{width:46px;height:46px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;background:linear-gradient(135deg,#6c63ff,#7f8bff);box-shadow:0 8px 24px rgba(108,99,255,0.12)}
+  .confirm-close{background:transparent;border:0;color:rgba(233,238,248,0.9);font-size:20px;cursor:pointer;padding:6px;border-radius:8px}
+  .confirm-close:focus{outline:2px solid rgba(255,255,255,0.08)}
+  .confirm-modal-body{padding:22px;background:transparent;color:#e6edf6;font-size:16px;line-height:1.6}
+  .confirm-modal-actions{padding:14px 18px;display:flex;justify-content:flex-end;gap:12px;background:transparent}
+  .confirm-modal .btn{min-width:110px;padding:10px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+  .confirm-modal .confirm-action{background:linear-gradient(90deg,#6c63ff,#7f8bff);color:#fff;box-shadow:0 10px 30px rgba(108,99,255,0.18)}
+  .confirm-modal .confirm-logout{background:linear-gradient(90deg,#ff6b6b,#ff4d4d);color:#fff;box-shadow:0 10px 30px rgba(255,77,77,0.12)}
+  .confirm-modal .confirm-cancel{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#cfe2ff;padding:8px 12px}
+  .confirm-modal .confirm-action:hover, .confirm-modal .confirm-logout:hover{transform:translateY(-2px)}
+  .confirm-modal .confirm-cancel:hover{background:rgba(255,255,255,0.02)}
+  .confirm-modal .btn:focus{outline:2px solid rgba(124,126,255,0.18);outline-offset:2px}
+
+  /* Dark mode tweaks */
+  body.dark-mode .confirm-modal-inner{background:linear-gradient(180deg, rgba(6,10,18,0.85), rgba(4,8,14,0.9));border:1px solid rgba(255,255,255,0.03)}
+  body.dark-mode .confirm-modal-header strong{color:#e9eef8}
+  body.dark-mode .confirm-modal-body{color:#dfe8ff}
+  body.dark-mode .confirm-close{color:rgba(233,238,248,0.9)}
+
+  /* Modal animation */
+  .confirm-modal[aria-hidden="false"] .confirm-modal-inner{animation:confirm-show 260ms cubic-bezier(.2,.9,.26,1) both}
+  @keyframes confirm-show{ from{ transform: translateY(10px) scale(.985); opacity:0 } to{ transform: translateY(0) scale(1); opacity:1 } }
+  .confirm-modal-inner{transform-origin:center top}
+
+  /* Utility: smaller layout on very small screens */
+  @media(max-width:420px){ .confirm-modal-inner{border-radius:12px;padding:0 0 10px} .confirm-modal-header{padding:12px} .confirm-modal-body{padding:14px} .confirm-modal-actions{padding:12px} }
+
+  /* targeted column sizing to avoid stacked text and large gaps */
+  .detail-table th.col-status, .detail-table td.col-status { min-width:90px; }
+  .detail-table th.col-branch, .detail-table td.col-branch { min-width:110px; }
+  .detail-table th.col-condition, .detail-table td.col-condition { min-width:90px; }
+  /* slightly more breathing room for the item & serial columns (reduced to avoid empty center space) */
+  .detail-table th:nth-child(4), .detail-table td:nth-child(4), .detail-table th:nth-child(5), .detail-table td:nth-child(5) { min-width:110px; }
+
+  /* widen the date / employee columns so values don't wrap awkwardly */
+  .detail-table th:nth-child(8), .detail-table td:nth-child(8), .detail-table th:nth-child(9), .detail-table td:nth-child(9) { min-width:110px; }
+  /* Assignee and Group: allow modest min-width—cells will wrap if needed */
+  .detail-table th:nth-child(6), .detail-table td:nth-child(6) { min-width:140px; }
+  .detail-table th:nth-child(7), .detail-table td:nth-child(7) { min-width:120px; }
+  /* File column: keep small and center */
+  .detail-table th:last-child, .detail-table td:last-child { min-width:80px; text-align:center }
+
+/* Mode-specific colors for floating sidebar toggle */
+body:not(.dark-mode) #sidebar-toggle{
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  color: #062814;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow:0 8px 22px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+body.dark-mode #sidebar-toggle{
+  background: linear-gradient(90deg, var(--green-dark), #042b1a);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow:0 10px 30px rgba(0,0,0,0.36), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+  
+  /* --- Responsive helpers (mobile-first) --- */
+  /* Ensure media, images and embedded content scale */
+  img, picture, video, svg, iframe { max-width:100%; height:auto; display:block; }
+
+  /* Make form controls and buttons fluid on small screens */
+  input[type="text"], input[type="password"], input[type="search"], textarea, select { width:100%; box-sizing:border-box; }
+  .field-row{flex-direction:row}
+
+  /* Allow buttons to be full width on narrow viewports for easier tapping */
+  @media (max-width:600px){
+    html { font-size:15px; }
+    .btn, .dash-main .btn{ width:100% !important; display:block !important; }
+    .login-card{ width:100%; max-width:460px; padding:20px; border-radius:12px }
+    .topbar{ padding:16px 18px; font-size:20px }
+    .topbar .title{ font-size:20px }
+    .logo-small{ width:48px; height:48px }
+    .section-title{ font-size:24px }
+    .cards{ grid-template-columns:1fr; }
+    .card{ flex-direction:row; align-items:center }
+    .card-num{ font-size:20px }
+    .content-wrap{ padding:18px }
+    .detail-modal-inner{ width:95%; max-width:720px }
+  }
+
+  /* Slightly larger layouts for tablets */
+  @media (min-width:601px) and (max-width:899px){
+    html { font-size:15.5px }
+    .cards{ grid-template-columns:repeat(2,1fr) }
+    .dash-main{ padding:20px }
+  }
+
+  /* Responsive typography helpers */
+  h1, h2, h3, .section-title { line-height:1.15 }
+  /* Use clamped scaling for main body font to improve readability across devices */
+  html { font-size: clamp(14px, 1.6vw, 16px); }
+

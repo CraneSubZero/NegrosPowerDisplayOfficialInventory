@@ -1,0 +1,25 @@
+# Root .htaccess: redirect HTTP -> HTTPS for non-local requests
+# Skips localhost and common private IP ranges to avoid interfering with local dev
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Do not redirect for localhost hostnames
+  RewriteCond %{HTTP_HOST} !^localhost [NC]
+  # Do not redirect for common private/local client IPs
+  RewriteCond %{REMOTE_ADDR} !^127\.0\.0\.1$
+  RewriteCond %{REMOTE_ADDR} !^^::1$ [OR]
+  RewriteCond %{REMOTE_ADDR} !^10\.
+  RewriteCond %{REMOTE_ADDR} !^192\.168\.
+  RewriteCond %{REMOTE_ADDR} !^172\.(1[6-9]|2[0-9]|3[0-1])\.
+
+  # If connection is not HTTPS (also check X-Forwarded-Proto for proxies)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+
+  # Redirect to same URL but with https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Basic hardening for public uploads folder is already present in uploads/.htaccess
+# Note: We'll add CSP and other security headers separately later.

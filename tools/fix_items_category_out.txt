@@ -1,0 +1,8 @@
+[
+    {
+        "item_id": 51,
+        "old_category": 2,
+        "new_category": 1,
+        "ok": true
+    }
+]

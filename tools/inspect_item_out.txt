@@ -1,0 +1,68 @@
+ITEM:
+{
+    "id": 51,
+    "category_id": 2,
+    "item_type": "Visual Studio",
+    "serial_number": "123",
+    "description": "{\"host_name\":\"\",\"model\":\"\",\"brand\":\"\",\"mouse_sn\":\"\",\"adapter_sn\":\"\",\"department\":\"CESRA\",\"division\":\"INFORMATION TECHNOLOGY\",\"position\":\"IT INTERN\",\"expiry_date\":\"2026-11-11\",\"license\":\"123\",\"supplier\":\"Dell\",\"receiver\":\"Acer\"}",
+    "created_at": "2026-01-23 09:43:18"
+}
+
+CATEGORIES:
+[
+    {
+        "id": "1",
+        "slug": "hardware",
+        "title": "Hardware"
+    },
+    {
+        "id": "2",
+        "slug": "software",
+        "title": "Software"
+    },
+    {
+        "id": "3",
+        "slug": "contracts",
+        "title": "Contracts"
+    }
+]
+TABLES:
+[
+    "admins",
+    "categories",
+    "contracts_onsite",
+    "hardware_borrowed",
+    "hardware_onsite",
+    "hardware_returned",
+    "issued_records",
+    "items",
+    "software_onsite"
+]
+CATEGORIES_DESCRIBE:
+[
+    {
+        "Field": "id",
+        "Type": "int(11)",
+        "Null": "NO",
+        "Key": "PRI",
+        "Default": null,
+        "Extra": "auto_increment"
+    },
+    {
+        "Field": "slug",
+        "Type": "varchar(50)",
+        "Null": "NO",
+        "Key": "UNI",
+        "Default": null,
+        "Extra": ""
+    },
+    {
+        "Field": "title",
+        "Type": "varchar(100)",
+        "Null": "NO",
+        "Key": "",
+        "Default": null,
+        "Extra": ""
+    }
+]
+CATEGORIES_COUNT: 3
